@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operators | Gaug v1.0.1 Documentation</title><meta name="description" content="Gaug documentation: operators.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c8c90'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23b9b9bd'/%3E%3C/svg%3E"><link rel="stylesheet" href="../../style.css">
+<script>try{var t=localStorage.getItem("gaug-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body data-root="../../" data-ver="v1.0.1" data-slug="operators">
+<header><a class="brand" href="../../"><svg viewBox="0 0 32 32" role="img" aria-label="Temporary Gaug icon"><title>Temporary icon, replaced when the Gaug icon is finished</title><rect width="32" height="32" fill="#8c8c90"/><rect x="8" y="8" width="16" height="16" fill="#b9b9bd"/><rect x="14" y="14" width="10" height="4" fill="#8c8c90"/></svg>Gaug</a><select id="ver" aria-label="Documentation version"><option value="v1.0.1" selected>Gaug v1.0.1 (latest)</option><option value="v1">Gaug v1</option></select><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><button id="th" type="button">Theme</button></header>
+<div class="wrap"><nav id="nav" aria-label="Documentation"><div class="grp">General</div><a href="../../">Home</a><a href="../../syntax/">Syntax</a><div class="grp">Gaug v1.0.1</div><a href="../../v1.0.1/">Overview</a><a href="../../v1.0.1/installation/">Installation</a><a href="../../v1.0.1/types/">Values and types</a><a href="../../v1.0.1/variables/">Variables and annotations</a><a href="../../v1.0.1/operators/" aria-current="page">Operators</a><a href="../../v1.0.1/control-flow/">Control flow and loops</a><a href="../../v1.0.1/functions/">Functions</a><a href="../../v1.0.1/classes/">Classes</a><a href="../../v1.0.1/modules/">Modules and packages</a><a href="../../v1.0.1/errors/">Errors and resources</a><a href="../../v1.0.1/async/">Async and threads</a><a href="../../v1.0.1/runtime/">Runtime and safe mode</a></nav><main><h1>Operators</h1>
+<p class="lead">Arithmetic is <code>+ - * / %</code> and unary <code>-</code>. <code>+</code> concatenates when either side is a string.</p>
+<p><code>/</code> is floating-point (<code>x / 0</code> gives <code>inf</code>). <code>%</code> takes the divisor’s sign and errors on zero.</p>
+<h2>String building performance</h2>
+<p><code>s = s + piece</code> and <code>s += piece</code> copy the whole accumulated string on every step, which is O(n²) in a loop. Two fast paths exist.</p>
+<p>The <code>--vm</code> engine recognizes accumulation loops and buffers the pieces, materializing the string once (O(n)). This works for string and numeric accumulators:</p>
+<pre><code>for i in a..b -&gt; ( s += expr; )
+for x in list ( s += expr; )
+while (i &lt; n) -&gt; ( s += expr; i += k; )</code></pre>
+<p>For accumulation outside those loop shapes, or in <code>--tree</code> mode, use <code>string.builder</code>:</p>
+<pre><code>var b = string.builder();
+string.builder.add(b, "name=");
+string.builder.add(b, name);
+var text = string.builder.str(b);   # materialize once
+string.builder.len(b);              # current length
+string.builder.clear(b);            # reset, keeps capacity</code></pre>
+<h2>Assignment</h2>
+<p><code>=</code>, <code>+=</code>, <code>-=</code> and null-coalescing <code>??=</code>, which assigns only when the right side is non-null. All work on variables and index targets (<code>l[0]</code>, <code>d&lt;"k"&gt;</code>, <code>obj.field</code>).</p>
+<pre><code>var config = "test";
+config ??= loadDefault();    # stays "test" if loadDefault() returns null</code></pre>
+<h2>Logic and null coalescing</h2>
+<p><code>and</code>, <code>or</code> and <code>not</code> return strict booleans and short-circuit. Falsy values are <code>false</code>, <code>null</code> and <code>0</code>. Everything else, including <code>""</code>, is truthy.</p>
+<p><code>a ?? b</code> yields <code>a</code> unless it is <code>null</code>. On the left side, a missing dict member or dotted-name field reads as <code>null</code> instead of erroring, so <code>user.name ?? "Guest"</code> works even when <code>name</code> does not exist.</p>
+<h2>Relational</h2>
+<p><code>==</code>, <code>!=</code>, <code>~=</code> (nequal, which can call <code>this::nequal</code> on class instances) and <code>&lt; &lt;= &gt; &gt;=</code> (numbers only). <code>==</code> and <code>!=</code> accept any values; lists and dicts compare by identity.</p>
+<h2>Indexing</h2>
+<p><code>a[i]</code> indexes lists, strings and buffers (read; write is lists only). Dicts use <code>d&lt;"key"&gt;</code>; <code>d["key"]</code> is a parse error.</p>
+<p>Dotted member syntax works too: <code>d.name</code> reads a dict entry, and <code>d.name = v</code> or <code>d.a.b.c = v</code> write through nested dicts, with the same private-field and readonly rules as <code>d&lt;"key"&gt;</code>. Computed keys like <code>d&lt;"k" + i&gt;</code> build the key without allocating an intermediate string. Out-of-range access is a runtime error with a hint.</p>
+<h2>Dict literals</h2>
+<p>Three entry forms: explicit keys, bare names and const names.</p>
+<pre><code>var d = {
+    ("host") = "localhost";   # explicit key (any expression)
+    port = 8080;              # bare name: same as ("port")
+    const debug = false;      # entry is read-only afterwards
+};</code></pre>
+<p><code>unpack(list)</code> inside a call splices the list’s elements into the argument list: <code>f(unpack([1, 2]), 3)</code> equals <code>f(1, 2, 3)</code>. It works for positional, variadic, builtin and constructor calls.</p><div class="pn"><a href="../../v1.0.1/variables/">&larr; Variables and annotations</a><a href="../../v1.0.1/control-flow/">Control flow and loops &rarr;</a></div></main></div>
+<footer aria-hidden="true">Gaug</footer><script src="../../site.js"></script></body></html>

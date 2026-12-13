@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Errors and resources | Gaug v1 Documentation</title><meta name="description" content="Gaug documentation: errors and resources.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c8c90'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23b9b9bd'/%3E%3C/svg%3E"><link rel="stylesheet" href="../../style.css">
+<script>try{var t=localStorage.getItem("gaug-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body data-root="../../" data-ver="v1" data-slug="errors">
+<header><a class="brand" href="../../"><svg viewBox="0 0 32 32" role="img" aria-label="Temporary Gaug icon"><title>Temporary icon, replaced when the Gaug icon is finished</title><rect width="32" height="32" fill="#8c8c90"/><rect x="8" y="8" width="16" height="16" fill="#b9b9bd"/><rect x="14" y="14" width="10" height="4" fill="#8c8c90"/></svg>Gaug</a><select id="ver" aria-label="Documentation version"><option value="v1.0.1">Gaug v1.0.1 (latest)</option><option value="v1" selected>Gaug v1</option></select><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><button id="th" type="button">Theme</button></header>
+<div class="wrap"><nav id="nav" aria-label="Documentation"><div class="grp">General</div><a href="../../">Home</a><a href="../../syntax/">Syntax</a><div class="grp">Gaug v1</div><a href="../../v1/">Overview</a><a href="../../v1/installation/">Installation</a><a href="../../v1/types/">Values and types</a><a href="../../v1/variables/">Variables and annotations</a><a href="../../v1/operators/">Operators</a><a href="../../v1/control-flow/">Control flow and loops</a><a href="../../v1/functions/">Functions</a><a href="../../v1/classes/">Classes</a><a href="../../v1/modules/">Modules and packages</a><a href="../../v1/errors/" aria-current="page">Errors and resources</a><a href="../../v1/async/">Async and threads</a><a href="../../v1/runtime/">Runtime and safe mode</a></nav><main><p class="banner">These v1 pages currently reproduce the v1.0.1 reference. Differences specific to v1 have not been documented yet.</p><h1>Errors and resources</h1>
+<pre><code>error("bad input", enum.errors.VALUE_ERROR, 1);   # kind and line optional
+assert(cond, "msg", enum.errors.TYPE_ERROR, 1);    # raises when cond is falsy</code></pre>
+<p>Kinds: <code>RUNTIME_ERROR</code> (default), <code>TYPE_ERROR</code>, <code>VALUE_ERROR</code>, <code>NAME_ERROR</code>, <code>INDEX_ERROR</code>, <code>KEY_ERROR</code>, <code>IO_ERROR</code>, <code>IMPORT_ERROR</code>, <code>NETWORK_ERROR</code>, all under <code>enum.errors</code>. Errors print the file, line, column, source line with a caret, <code>hint:</code> suggestions and the call stack. Inside functions, <code>func::lineNumber</code> reports the current line.</p>
+<h2>attempt</h2>
+<p><code>attempt ... except</code> works as a statement or as an expression that yields the try or handler value.</p>
+<pre><code>var port = attempt config.getPort() except (e) -&gt; ( 8080 );
+
+attempt () -&gt; ( risky(); )
+except enum.errors.IO_ERROR (msg) -&gt; ( ... )
+except (msg) -&gt; ( ... )               # catch-all
+success() -&gt; ( ... )                  # only when no error was caught
+finally () -&gt; ( cleanup(); );         # every exit path</code></pre>
+<p><code>return</code>, <code>break</code> and <code>continue</code> (including labeled) propagate correctly through handlers.</p>
+<h2>defer and with</h2>
+<p><code>defer call(args);</code> (functions only) runs calls LIFO at function exit, on <code>return</code>, <code>break</code> or error. Arguments evaluate at exit time.</p>
+<p><code>with expr as name -&gt; ( ... )</code> binds a resource for the block and closes it on every exit path: files, DLL handles, GUI objects and anything with <code>close()</code>.</p>
+<pre><code>with runtime.fs.open("data.txt", "write") as f -&gt; (
+    runtime.fs.writeAll(f, runtime.bytes.encode("hello"));
+);</code></pre><div class="pn"><a href="../../v1/modules/">&larr; Modules and packages</a><a href="../../v1/async/">Async and threads &rarr;</a></div></main></div>
+<footer aria-hidden="true">Gaug</footer><script src="../../site.js"></script></body></html>

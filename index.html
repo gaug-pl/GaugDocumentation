@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaug Documentation</title><meta name="description" content="Gaug documentation: home.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c8c90'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23b9b9bd'/%3E%3C/svg%3E"><link rel="stylesheet" href="./style.css">
+<script>try{var t=localStorage.getItem("gaug-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body data-root="./">
+<header><a class="brand" href="./"><svg viewBox="0 0 32 32" role="img" aria-label="Temporary Gaug icon"><title>Temporary icon, replaced when the Gaug icon is finished</title><rect width="32" height="32" fill="#8c8c90"/><rect x="8" y="8" width="16" height="16" fill="#b9b9bd"/><rect x="14" y="14" width="10" height="4" fill="#8c8c90"/></svg>Gaug</a><select id="ver" aria-label="Documentation version"><option value="v1.0.1" selected>Gaug v1.0.1 (latest)</option><option value="v1">Gaug v1</option></select><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><button id="th" type="button">Theme</button></header>
+<div class="wrap"><nav id="nav" aria-label="Documentation"><div class="grp">General</div><a href="./" aria-current="page">Home</a><a href="./syntax/">Syntax</a><div class="grp">Gaug v1.0.1</div><a href="./v1.0.1/">Overview</a><a href="./v1.0.1/installation/">Installation</a><a href="./v1.0.1/types/">Values and types</a><a href="./v1.0.1/variables/">Variables and annotations</a><a href="./v1.0.1/operators/">Operators</a><a href="./v1.0.1/control-flow/">Control flow and loops</a><a href="./v1.0.1/functions/">Functions</a><a href="./v1.0.1/classes/">Classes</a><a href="./v1.0.1/modules/">Modules and packages</a><a href="./v1.0.1/errors/">Errors and resources</a><a href="./v1.0.1/async/">Async and threads</a><a href="./v1.0.1/runtime/">Runtime and safe mode</a></nav><main><h1>Gaug</h1>
+<p class="lead">A dynamically-typed scripting language implemented in C. It pairs an approachable Python-flavored syntax with a batteries-included runtime: files, bytes, hashing, HTTP, imaging, audio, GUI and native DLL calls all live under one <code>runtime.*</code> namespace.</p>
+<p><strong>G.A.U.G.</strong> stands for Granular, Application-oriented, Universal, General-purpose Language.</p>
+<p>Programs run on one of two interchangeable engines that produce identical results: a tree-walking interpreter and a bytecode VM that compiles most expressions and statements to stack code, with hot loops further optimized by fused accumulation opcodes and a small numeric JIT.</p>
+<h2>Quick start</h2>
+<pre><code># main.gaug
+print("Hello World!");</code></pre>
+<pre><code>&gt; gaug.exe main.gaug
+Hello World!</code></pre>
+<p>Statements end with <code>;</code>. Comments start with <code>#</code>; <code>## ... ##</code> is a multiline block comment that does not nest. A <code>#!</code> shebang line is ignored.</p>
+<h2>Install</h2><p>Download Gaug from the <a href="./v1.0.1/installation/">installation page</a>.</p><h2>Documentation versions</h2><div class="vl"><a href="./v1.0.1/"><span>Gaug v1.0.1</span><span>Latest</span></a><a href="./v1/"><span>Gaug v1</span><span></span></a></div><p>Language-wide topics such as <a href="./syntax/">syntax</a> live outside the versions. Everything else is documented per version.</p><div class="pn"><span></span><a href="./syntax/">Syntax &rarr;</a></div></main></div>
+<footer aria-hidden="true">Gaug</footer><script src="./site.js"></script></body></html>

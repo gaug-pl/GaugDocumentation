@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syntax | Gaug Documentation</title><meta name="description" content="Gaug documentation: syntax.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c8c90'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23b9b9bd'/%3E%3C/svg%3E"><link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem("gaug-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body data-root="../">
+<header><a class="brand" href="../"><svg viewBox="0 0 32 32" role="img" aria-label="Temporary Gaug icon"><title>Temporary icon, replaced when the Gaug icon is finished</title><rect width="32" height="32" fill="#8c8c90"/><rect x="8" y="8" width="16" height="16" fill="#b9b9bd"/><rect x="14" y="14" width="10" height="4" fill="#8c8c90"/></svg>Gaug</a><select id="ver" aria-label="Documentation version"><option value="v1.0.1" selected>Gaug v1.0.1 (latest)</option><option value="v1">Gaug v1</option></select><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><button id="th" type="button">Theme</button></header>
+<div class="wrap"><nav id="nav" aria-label="Documentation"><div class="grp">General</div><a href="../">Home</a><a href="../syntax/" aria-current="page">Syntax</a><div class="grp">Gaug v1.0.1</div><a href="../v1.0.1/">Overview</a><a href="../v1.0.1/installation/">Installation</a><a href="../v1.0.1/types/">Values and types</a><a href="../v1.0.1/variables/">Variables and annotations</a><a href="../v1.0.1/operators/">Operators</a><a href="../v1.0.1/control-flow/">Control flow and loops</a><a href="../v1.0.1/functions/">Functions</a><a href="../v1.0.1/classes/">Classes</a><a href="../v1.0.1/modules/">Modules and packages</a><a href="../v1.0.1/errors/">Errors and resources</a><a href="../v1.0.1/async/">Async and threads</a><a href="../v1.0.1/runtime/">Runtime and safe mode</a></nav><main><h1>Syntax</h1>
+<p class="lead">A quick tour of Gaug’s shape. This page applies to every version; the reference links point to v1.0.1.</p>
+<ul><li>Statements end with <code>;</code>. Blocks use <code>-&gt; ( ... )</code>.</li>
+<li><code>#</code> starts a comment; <code>## ... ##</code> is a block comment. A <code>#!</code> shebang line is ignored.</li>
+<li>Dicts use <code>d&lt;"key"&gt;</code> or <code>d.name</code>; <code>d["key"]</code> is a parse error.</li></ul>
+<pre><code>var name = "World";               # variable
+const pi = 3.14159;               # constant
+var score: int = 42;              # annotated
+
+func greet(who: string) -&gt; (
+    return "Hello, {who}";         # interpolation
+) &gt;&gt;&gt; string;
+
+if (score &gt;= 50) -&gt; ( print("half"); ) else -&gt; ( print("low"); );
+for i in 0..10 -&gt; ( print(i); );
+var port = attempt config.getPort() except (e) -&gt; ( 8080 );</code></pre>
+<div class="tw"><table><tr><th>Construct</th><th>Reference</th></tr>
+<tr><td>Literals, strings, numbers</td><td><a href="../v1.0.1/types/">Values and types</a></td></tr>
+<tr><td><code>var</code>, <code>const</code>, annotations, <code>pull</code></td><td><a href="../v1.0.1/variables/">Variables and annotations</a></td></tr>
+<tr><td>Operators, indexing, dict literals</td><td><a href="../v1.0.1/operators/">Operators</a></td></tr>
+<tr><td><code>if</code>, <code>switch</code>, loops</td><td><a href="../v1.0.1/control-flow/">Control flow and loops</a></td></tr>
+<tr><td><code>func</code>, closures</td><td><a href="../v1.0.1/functions/">Functions</a></td></tr>
+<tr><td><code>class</code>, <code>cmethod</code></td><td><a href="../v1.0.1/classes/">Classes</a></td></tr>
+<tr><td><code>get</code>, <code>export</code></td><td><a href="../v1.0.1/modules/">Modules and packages</a></td></tr>
+<tr><td><code>attempt</code>, <code>defer</code>, <code>with</code></td><td><a href="../v1.0.1/errors/">Errors and resources</a></td></tr>
+<tr><td><code>async</code>, <code>await</code>, <code>yield</code></td><td><a href="../v1.0.1/async/">Async and threads</a></td></tr></table></div><div class="pn"><a href="../">&larr; Home</a></div></main></div>
+<footer aria-hidden="true">Gaug</footer><script src="../site.js"></script></body></html>

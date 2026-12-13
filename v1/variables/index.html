@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Variables and annotations | Gaug v1 Documentation</title><meta name="description" content="Gaug documentation: variables and annotations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c8c90'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23b9b9bd'/%3E%3C/svg%3E"><link rel="stylesheet" href="../../style.css">
+<script>try{var t=localStorage.getItem("gaug-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body data-root="../../" data-ver="v1" data-slug="variables">
+<header><a class="brand" href="../../"><svg viewBox="0 0 32 32" role="img" aria-label="Temporary Gaug icon"><title>Temporary icon, replaced when the Gaug icon is finished</title><rect width="32" height="32" fill="#8c8c90"/><rect x="8" y="8" width="16" height="16" fill="#b9b9bd"/><rect x="14" y="14" width="10" height="4" fill="#8c8c90"/></svg>Gaug</a><select id="ver" aria-label="Documentation version"><option value="v1.0.1">Gaug v1.0.1 (latest)</option><option value="v1" selected>Gaug v1</option></select><input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off"><button id="th" type="button">Theme</button></header>
+<div class="wrap"><nav id="nav" aria-label="Documentation"><div class="grp">General</div><a href="../../">Home</a><a href="../../syntax/">Syntax</a><div class="grp">Gaug v1</div><a href="../../v1/">Overview</a><a href="../../v1/installation/">Installation</a><a href="../../v1/types/">Values and types</a><a href="../../v1/variables/" aria-current="page">Variables and annotations</a><a href="../../v1/operators/">Operators</a><a href="../../v1/control-flow/">Control flow and loops</a><a href="../../v1/functions/">Functions</a><a href="../../v1/classes/">Classes</a><a href="../../v1/modules/">Modules and packages</a><a href="../../v1/errors/">Errors and resources</a><a href="../../v1/async/">Async and threads</a><a href="../../v1/runtime/">Runtime and safe mode</a></nav><main><p class="banner">These v1 pages currently reproduce the v1.0.1 reference. Differences specific to v1 have not been documented yet.</p><h1>Variables and annotations</h1>
+<pre><code>var name = "World";        # reassignable; 'var x' alone defaults to null
+const pi = 3.14159;        # cannot be reassigned
+var score: int = 42;       # ':' is an alias for the '&gt;&gt;&gt;' annotation
+var opt: int? = null;      # '?' suffix = optional (T or null)</code></pre>
+<p>Annotations (<code>&gt;&gt;&gt;</code> or <code>:</code>) enable compile-time checking on variables, parameters, return types, class fields, dict entries and collection elements.</p>
+<pre><code>var score &gt;&gt;&gt; int = 10;
+var items &gt;&gt;&gt; list{int} = [1, 2, 3];
+var config &gt;&gt;&gt; dict{("host") &gt;&gt;&gt; string;} = {("host") = "localhost"};
+func repeat(s: string, n: number) -&gt; ( return s; ) &gt;&gt;&gt; string;</code></pre>
+<p>Unions use <code>|</code> (<code>int | string</code>). Generics use <code>&lt;T&gt;</code> (<code>func id&lt;T&gt;(x: T) -&gt; (...) &gt;&gt;&gt; T;</code>). The typechecker runs by default; <code>!typechecker: off</code> on line 1 disables it per file.</p>
+<h2>Pulling dict members</h2>
+<p><code>pull</code> binds dict entries to local names. A missing key is a runtime error that names it.</p>
+<pre><code>var user = {name = "Ada", role = "admin", level = 3;};
+pull {name, level} from user;    # binds name and level
+pull all from user;              # binds every entry (role too)
+print(name);                     # "Ada"</code></pre>
+<h2>Custom and strict types</h2>
+<pre><code>type new Point = {
+    ("x") &gt;&gt;&gt; int;
+    ("y") &gt;&gt;&gt; int;
+};
+var p &gt;&gt;&gt; Point = {("x") = 1, ("y") = 2};
+
+type new Pair&lt;A, B&gt; = { First &gt;&gt;&gt; A; Second &gt;&gt;&gt; B; };
+type modify Point = { z &gt;&gt;&gt; int; ... };  # adds fields; '...' keeps the old ones</code></pre>
+<p>A <code>*</code> prefix makes a strict type: assignments run a runtime <code>requirement</code> predicate.</p>
+<pre><code>type new *Even = number with requirement(n: number) -&gt; (
+    return math.modulo(n, 2) == 0, "must be even";
+);
+var ok &gt;&gt;&gt; *Even = 4;      # passes
+var bad &gt;&gt;&gt; *Even = 5;     # Type error: must be even</code></pre>
+<p>Built-in strict types: <code>*i8</code> to <code>*i64</code>, <code>*u8</code> to <code>*u64</code>, <code>*int</code>, <code>*uint</code>, <code>*byte</code>, <code>*ubyte</code>, <code>*char</code>.</p><div class="pn"><a href="../../v1/types/">&larr; Values and types</a><a href="../../v1/operators/">Operators &rarr;</a></div></main></div>
+<footer aria-hidden="true">Gaug</footer><script src="../../site.js"></script></body></html>

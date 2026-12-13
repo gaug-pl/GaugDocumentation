@@ -1,9 +1,12 @@
 import re,os,json,shutil,zipfile
-R=os.path.dirname(os.path.abspath(__file__));O=os.path.join(R,'..','site')
+R=os.path.dirname(os.path.abspath(__file__));O=os.path.abspath(os.path.join(R,'..'));BASE=os.environ.get('GAUG_BASE','/')
 VERS=[{'id':'v1.0.1','tag':'Latest'},
       {'id':'v1','tag':'','note':'These v1 pages currently reproduce the v1.0.1 reference. Differences specific to v1 have not been documented yet.'}]
 LATEST=VERS[0]['id']
-shutil.rmtree(O,ignore_errors=True);os.makedirs(O)
+for n in ['syntax','downloads']+[v['id'] for v in VERS]: shutil.rmtree(os.path.join(O,n),ignore_errors=True)
+for n in ['index.html','404.html','search.json','style.css','site.js']:
+    try: os.remove(os.path.join(O,n))
+    except OSError: pass
 src=open(R+'/docs.html').read()
 secs={i:(t,b.strip()) for i,t,b in re.findall(r'<section id="(\w+)" data-t="([^"]+)">(.*?)</section>',src,re.S)}
 slug={'flow':'control-flow'}
@@ -89,7 +92,14 @@ def vpages(v):
 VP={v['id']:vpages(v['id']) for v in VERS}
 icon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238c8c90'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23b9b9bd'/%3E%3C/svg%3E"
 logo='<svg viewBox="0 0 32 32" role="img" aria-label="Temporary Gaug icon"><title>Temporary icon, replaced when the Gaug icon is finished</title><rect width="32" height="32" fill="#8c8c90"/><rect x="8" y="8" width="16" height="16" fill="#b9b9bd"/><rect x="14" y="14" width="10" height="4" fill="#8c8c90"/></svg>'
-def page(title,body,cur,ver=None,slg='',pn='',gen=False):
+def rel(h,cur):
+    if cur=='/404/': pre=root=BASE
+    else:
+        pre=('../'*len([x for x in cur.split('/') if x])) or './';root=pre
+    h=re.sub(r'(href|src)="/(?!/)',lambda m:'%s="%s'%(m.group(1),pre),h)
+    return h.replace('<body','<body data-root="%s"'%root,1)
+def page(title,body,cur,*a,**k): return rel(_page(title,body,cur,*a,**k),cur)
+def _page(title,body,cur,ver=None,slg='',pn='',gen=False):
     g=ver or LATEST
     nav='<div class="grp">General</div>'+''.join('<a href="%s"%s>%s</a>'%('/'+s+'/' if s else '/',' aria-current="page"' if '/'+(s+'/' if s else '')==cur else '',t) for s,t,_ in general)
     nav+='<div class="grp">Gaug %s</div>'%g+''.join('<a href="/%s/%s"%s>%s</a>'%(g,s+'/' if s else '',' aria-current="page"' if cur=='/%s/%s'%(g,s+'/' if s else '') else '',t) for s,t,_ in VP[g])
@@ -130,8 +140,7 @@ shutil.copy(R+'/style.css',O+'/style.css');shutil.copy(R+'/site.js',O+'/site.js'
 if __name__=='__main__':
     z='/mnt/user-data/outputs/gaug-docs-site.zip'
     with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as zf:
-        for base in ('site','source'):
-            for r,_,fs in os.walk(os.path.join(R,'..',base)):
-                if '__pycache__' in r:continue
-                for f in fs:
-                    p=os.path.join(r,f);zf.write(p,'gaug-docs/'+os.path.relpath(p,os.path.join(R,'..')))
+        for r,ds,fs in os.walk(O):
+            ds[:]=[d for d in ds if d not in('__pycache__','.git')]
+            for f in fs:
+                p=os.path.join(r,f);zf.write(p,os.path.relpath(p,O))
