@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaug Documentation</title>
+<meta name="claude:search" content="Documentation for Gaug, a dynamically-typed scripting language implemented in C. Covers syntax, types, functions, classes, modules, errors, async and the runtime namespace. Reads like a language reference or manual, with a left navigation and searchable pages.">
+<style>
+:root{--bg:#f5f4f0;--surf:#e9e7e0;--ink:#17171a;--mut:#55555c;--acc:#0a6b52;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121314;--surf:#1d1e20;--ink:#eceae4;--mut:#a3a3a8;--acc:#4fcca2;--on:#08130f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121314;--surf:#1d1e20;--ink:#eceae4;--mut:#a3a3a8;--acc:#4fcca2;--on:#08130f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}
+header{display:flex;align-items:center;gap:16px;padding:16px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;margin-right:auto}
+.brand svg{width:32px;height:32px;display:block}
+header input{font:inherit;font-size:15px;background:var(--surf);color:var(--ink);border:0;padding:8px 12px;width:240px;max-width:100%}
+header input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;font-size:14px;background:var(--acc);color:var(--on);border:0;padding:8px 14px;cursor:pointer}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding:0 24px 96px;max-width:1180px;margin:0 auto}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);align-self:start;display:flex;flex-direction:column}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;font-size:15px;border-left:3px solid transparent}
+nav a:hover{background:var(--surf)}
+nav a[aria-current]{border-left-color:var(--acc);font-weight:700;background:var(--surf)}
+nav a[hidden]{display:none}
+main{max-width:70ch;min-width:0}
+section{display:none}section.on{display:block}
+h1{font-size:clamp(40px,7vw,68px);line-height:1;letter-spacing:-.04em;margin:24px 0 16px}
+h2{font-size:26px;letter-spacing:-.02em;line-height:1.2;margin:48px 0 8px}
+h1+p.lead{font-size:21px;line-height:1.45}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surf);padding:1px 5px}
+pre{position:relative;background:var(--surf);padding:16px;margin:16px 0;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0;font-size:14.5px}
+pre button{position:absolute;top:8px;right:8px;font-size:12px;padding:3px 8px}
+.k{color:var(--acc);font-weight:700}.s{color:#9a5b13}.c{color:var(--mut);font-style:italic}.n{color:#2b5fb3}
+:root[data-theme="dark"] .s,:root:not([data-theme="light"]) .s{color:#e2b36b}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .s{color:#9a5b13}}
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 12px;vertical-align:top}
+tr:nth-child(odd) td{background:var(--surf)}
+th{font-size:13px;color:var(--mut);padding-bottom:6px}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:64px;padding-top:24px}
+.pn a{font-weight:700;text-decoration:none}
+footer{padding:48px 24px;font-size:clamp(48px,14vw,180px);font-weight:700;letter-spacing:-.05em;line-height:.9;color:var(--surf);text-align:left;overflow:hidden}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:16px}nav{position:static;flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:8px}nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent}nav a[aria-current]{border-bottom-color:var(--acc)}header input{width:100%;order:3}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#start"><svg viewBox="0 0 32 32" role="img" aria-label="Temporary Gaug icon"><title>Temporary icon, replaced when the Gaug icon is finished</title><rect width="32" height="32" fill="#8c8c90"/><rect x="8" y="8" width="16" height="16" fill="#b9b9bd"/><rect x="14" y="14" width="10" height="4" fill="#8c8c90"/></svg>Gaug</a>
+<input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off">
+<button id="th" type="button">Theme</button>
+</header>
+<div class="wrap">
+<nav id="nav" aria-label="Documentation"></nav>
+<main>
+
+<section id="start" data-t="Overview">
+<h1>Gaug</h1>
+<p class="lead">A dynamically-typed scripting language implemented in C. It pairs an approachable Python-flavored syntax with a batteries-included runtime: files, bytes, hashing, HTTP, imaging, audio, GUI and native DLL calls all live under one <code>runtime.*</code> namespace.</p>
+<p><strong>G.A.U.G.</strong> stands for Granular, Application-oriented, Universal, General-purpose Language.</p>
+<p>Programs run on one of two interchangeable engines that produce identical results: a tree-walking interpreter and a bytecode VM that compiles most expressions and statements to stack code, with hot loops further optimized by fused accumulation opcodes and a small numeric JIT.</p>
+<h2>Quick start</h2>
+<pre><code># main.gaug
+print("Hello World!");</code></pre>
+<pre><code>&gt; gaug.exe main.gaug
+Hello World!</code></pre>
+<p>Statements end with <code>;</code>. Comments start with <code>#</code>; <code>## ... ##</code> is a multiline block comment that does not nest. A <code>#!</code> shebang line is ignored.</p>
+<h2>Running programs</h2>
+<table><tr><th>Flag</th><th>Effect</th></tr>
+<tr><td><code>--vm</code></td><td>Bytecode VM. This is the default.</td></tr>
+<tr><td><code>--tree</code></td><td>Tree-walking interpreter only.</td></tr>
+<tr><td><code>--safe</code></td><td>Safe mode; combinable with either engine.</td></tr>
+<tr><td><code>--debug</code></td><td>Dump tokens and trace execution.</td></tr></table>
+<p>The <code>--vm</code> engine (default) compiles literals, variables (including dotted <code>a.b.c</code> names), arithmetic, relational and logical operators with short-circuiting, <code>??</code> and <code>??=</code>, indexing and index assignment, calls, <code>if</code>, <code>while</code>, <code>for</code>, <code>switch</code> and if-expressions to bytecode. Numeric <code>while</code>, <code>for</code> and <code>for-in</code> accumulation loops get fused opcodes that evaluate loop bodies without per-iteration dispatch, and tiny non-recursive numeric functions can inline. Nodes the VM does not cover (<code>attempt</code>, <code>defer</code>, <code>with</code>, <code>unpack()</code> calls, class, type and module declarations) fall back to the tree evaluator <em>per node</em>, so both engines always produce identical results. Embedders can override with <code>gaug_set_vm_enabled(0)</code> after <code>gaug_init()</code>.</p>
+<p>A C embedding API ships in <code>native/</code>: <code>gaug_embed.h</code> and <code>gaug_embed.c</code> wrap the public API (<code>gauglanguage.h</code>) with clean namespaced functions, and <code>native/gaug_host.c</code> is a working host example. The build produces <code>native/gaug.dll</code> and <code>libgaug.dll.a</code> for embedding.</p>
+</section>
+
+<section id="types" data-t="Values and types">
+<h1>Values and types</h1>
+<p class="lead"><code>type(x)</code> reports the runtime type. <code>supertype(x)</code> also recognizes user-defined type names.</p>
+<div class="tw"><table><tr><th>Type</th><th>Example</th><th>Notes</th></tr>
+<tr><td><code>number</code></td><td><code>42</code>, <code>3.14</code>, <code>0xFF</code>, <code>1e3</code></td><td>All numbers are doubles</td></tr>
+<tr><td><code>string</code></td><td><code>"hi"</code>, <code>'hi'</code>, <code>```</code></td><td>Interpolating; see below</td></tr>
+<tr><td><code>boolean</code></td><td><code>true</code>, <code>false</code></td><td></td></tr>
+<tr><td><code>null</code></td><td><code>null</code></td><td>Absence of a value; <code>var x</code> defaults to it</td></tr>
+<tr><td><code>list</code></td><td><code>[1, "two", 3.0]</code></td><td>Ordered, zero-indexed, mixed types</td></tr>
+<tr><td><code>dict</code></td><td><code>{("k") = 1}</code></td><td>Keyed entries; access with <code>d&lt;"key"&gt;</code> or <code>d.name</code></td></tr>
+<tr><td><code>function</code></td><td><code>(x) -&gt; ( return x; )</code></td><td>First-class value</td></tr>
+<tr><td><code>class</code> instance</td><td><code>Dog("rex")</code></td><td>Reference type</td></tr>
+<tr><td><code>task</code></td><td><code>async f()</code></td><td>Unit of concurrent work</td></tr>
+<tr><td><code>buffer</code></td><td><code>runtime.bytes.new(4)</code></td><td>Raw bytes</td></tr>
+<tr><td><code>handle</code></td><td><code>runtime.fs.open(...)</code></td><td>Opaque native resource</td></tr></table></div>
+<h2>Strings and numbers</h2>
+<p>Strings interpolate <code>{expr}</code> inline, with <code>{{</code> and <code>}}</code> for literal braces. Triple-backtick strings are multiline and interpolate too. The <code>n'...'</code> literal accepts digit separators.</p>
+<pre><code>print("score {score}");
+var big = n'1,000,000';    # 1000000</code></pre>
+<p>Number literals: decimal (<code>42</code>, <code>4.2</code>), hex <code>0xFF</code>, binary <code>0b1010</code>, octal <code>0o17</code>, scientific <code>1e3</code> and <code>2.5E-2</code>.</p>
+</section>
+
+<section id="variables" data-t="Variables and annotations">
+<h1>Variables and annotations</h1>
+<pre><code>var name = "World";        # reassignable; 'var x' alone defaults to null
+const pi = 3.14159;        # cannot be reassigned
+var score: int = 42;       # ':' is an alias for the '&gt;&gt;&gt;' annotation
+var opt: int? = null;      # '?' suffix = optional (T or null)</code></pre>
+<p>Annotations (<code>&gt;&gt;&gt;</code> or <code>:</code>) enable compile-time checking on variables, parameters, return types, class fields, dict entries and collection elements.</p>
+<pre><code>var score &gt;&gt;&gt; int = 10;
+var items &gt;&gt;&gt; list{int} = [1, 2, 3];
+var config &gt;&gt;&gt; dict{("host") &gt;&gt;&gt; string;} = {("host") = "localhost"};
+func repeat(s: string, n: number) -&gt; ( return s; ) &gt;&gt;&gt; string;</code></pre>
+<p>Unions use <code>|</code> (<code>int | string</code>). Generics use <code>&lt;T&gt;</code> (<code>func id&lt;T&gt;(x: T) -&gt; (...) &gt;&gt;&gt; T;</code>). The typechecker runs by default; <code>!typechecker: off</code> on line 1 disables it per file.</p>
+<h2>Pulling dict members</h2>
+<p><code>pull</code> binds dict entries to local names. A missing key is a runtime error that names it.</p>
+<pre><code>var user = {name = "Ada", role = "admin", level = 3;};
+pull {name, level} from user;    # binds name and level
+pull all from user;              # binds every entry (role too)
+print(name);                     # "Ada"</code></pre>
+<h2>Custom and strict types</h2>
+<pre><code>type new Point = {
+    ("x") &gt;&gt;&gt; int;
+    ("y") &gt;&gt;&gt; int;
+};
+var p &gt;&gt;&gt; Point = {("x") = 1, ("y") = 2};
+
+type new Pair&lt;A, B&gt; = { First &gt;&gt;&gt; A; Second &gt;&gt;&gt; B; };
+type modify Point = { z &gt;&gt;&gt; int; ... };  # adds fields; '...' keeps the old ones</code></pre>
+<p>A <code>*</code> prefix makes a strict type: assignments run a runtime <code>requirement</code> predicate.</p>
+<pre><code>type new *Even = number with requirement(n: number) -&gt; (
+    return math.modulo(n, 2) == 0, "must be even";
+);
+var ok &gt;&gt;&gt; *Even = 4;      # passes
+var bad &gt;&gt;&gt; *Even = 5;     # Type error: must be even</code></pre>
+<p>Built-in strict types: <code>*i8</code> to <code>*i64</code>, <code>*u8</code> to <code>*u64</code>, <code>*int</code>, <code>*uint</code>, <code>*byte</code>, <code>*ubyte</code>, <code>*char</code>.</p>
+</section>
+
+<section id="operators" data-t="Operators">
+<h1>Operators</h1>
+<p class="lead">Arithmetic is <code>+ - * / %</code> and unary <code>-</code>. <code>+</code> concatenates when either side is a string.</p>
+<p><code>/</code> is floating-point (<code>x / 0</code> gives <code>inf</code>). <code>%</code> takes the divisor’s sign and errors on zero.</p>
+<h2>String building performance</h2>
+<p><code>s = s + piece</code> and <code>s += piece</code> copy the whole accumulated string on every step, which is O(n²) in a loop. Two fast paths exist.</p>
+<p>The <code>--vm</code> engine recognizes accumulation loops and buffers the pieces, materializing the string once (O(n)). This works for string and numeric accumulators:</p>
+<pre><code>for i in a..b -&gt; ( s += expr; )
+for x in list ( s += expr; )
+while (i &lt; n) -&gt; ( s += expr; i += k; )</code></pre>
+<p>For accumulation outside those loop shapes, or in <code>--tree</code> mode, use <code>string.builder</code>:</p>
+<pre><code>var b = string.builder();
+string.builder.add(b, "name=");
+string.builder.add(b, name);
+var text = string.builder.str(b);   # materialize once
+string.builder.len(b);              # current length
+string.builder.clear(b);            # reset, keeps capacity</code></pre>
+<h2>Assignment</h2>
+<p><code>=</code>, <code>+=</code>, <code>-=</code> and null-coalescing <code>??=</code>, which assigns only when the right side is non-null. All work on variables and index targets (<code>l[0]</code>, <code>d&lt;"k"&gt;</code>, <code>obj.field</code>).</p>
+<pre><code>var config = "test";
+config ??= loadDefault();    # stays "test" if loadDefault() returns null</code></pre>
+<h2>Logic and null coalescing</h2>
+<p><code>and</code>, <code>or</code> and <code>not</code> return strict booleans and short-circuit. Falsy values are <code>false</code>, <code>null</code> and <code>0</code>. Everything else, including <code>""</code>, is truthy.</p>
+<p><code>a ?? b</code> yields <code>a</code> unless it is <code>null</code>. On the left side, a missing dict member or dotted-name field reads as <code>null</code> instead of erroring, so <code>user.name ?? "Guest"</code> works even when <code>name</code> does not exist.</p>
+<h2>Relational</h2>
+<p><code>==</code>, <code>!=</code>, <code>~=</code> (nequal, which can call <code>this::nequal</code> on class instances) and <code>&lt; &lt;= &gt; &gt;=</code> (numbers only). <code>==</code> and <code>!=</code> accept any values; lists and dicts compare by identity.</p>
+<h2>Indexing</h2>
+<p><code>a[i]</code> indexes lists, strings and buffers (read; write is lists only). Dicts use <code>d&lt;"key"&gt;</code>; <code>d["key"]</code> is a parse error.</p>
+<p>Dotted member syntax works too: <code>d.name</code> reads a dict entry, and <code>d.name = v</code> or <code>d.a.b.c = v</code> write through nested dicts, with the same private-field and readonly rules as <code>d&lt;"key"&gt;</code>. Computed keys like <code>d&lt;"k" + i&gt;</code> build the key without allocating an intermediate string. Out-of-range access is a runtime error with a hint.</p>
+<h2>Dict literals</h2>
+<p>Three entry forms: explicit keys, bare names and const names.</p>
+<pre><code>var d = {
+    ("host") = "localhost";   # explicit key (any expression)
+    port = 8080;              # bare name: same as ("port")
+    const debug = false;      # entry is read-only afterwards
+};</code></pre>
+<p><code>unpack(list)</code> inside a call splices the list’s elements into the argument list: <code>f(unpack([1, 2]), 3)</code> equals <code>f(1, 2, 3)</code>. It works for positional, variadic, builtin and constructor calls.</p>
+</section>
+
+<section id="flow" data-t="Control flow and loops">
+<h1>Control flow and loops</h1>
+<pre><code>if (score &gt;= 100) -&gt; (
+    print("century");
+) elseif (score &gt;= 50) -&gt; (
+    print("half");
+) else -&gt; (
+    print("low");
+);</code></pre>
+<p><code>if</code> also works as an expression. Conditions may be parenthesized or bare, <code>else</code> may omit <code>-&gt;</code>, and <code>elseif</code> chains freely.</p>
+<pre><code>var label = if n &gt; 15 -&gt; "higher" else "lower";
+var r = if (a) -&gt; "x" elseif (b) -&gt; "y" else -&gt; "z";</code></pre>
+<p>Conditions can declare variables. <code>if (var x = expr)</code> binds <code>x</code> in the enclosing scope and tests its truthiness. <code>while (var line = readNext())</code> re-evaluates the declaration each iteration. <code>const</code> works too.</p>
+<h2>switch</h2>
+<pre><code>switch (n) -&gt; (
+    case 1 -&gt; ( print("one"); );
+    case 42 -&gt; ( print("answer"); );
+    default -&gt; ( print("other"); );
+);</code></pre>
+<h2>Loops</h2>
+<pre><code>while (i &lt; 10) -&gt; ( ... );     # re-evaluates each iteration
+for x in items ( ... );        # every element of a list
+for i in 0..10 -&gt; ( ... );     # 0..9, end exclusive; -&gt; required</code></pre>
+<p>Range bounds are full expressions evaluated once (<code>for i in a..b + 1</code>), and fractional bounds work. <code>break</code>, <code>continue</code> and labeled forms (<code>break lab 'name';</code> after the loop’s <code>)</code>) work in every loop, including through <code>attempt</code> handlers.</p>
+</section>
+
+<section id="functions" data-t="Functions">
+<h1>Functions</h1>
+<pre><code>func greet(who: string, punct: string) -&gt; (
+    return "Hello, " + who + punct;
+) &gt;&gt;&gt; string;
+
+func sum(...: number) -&gt; ( ... );      # variadic: collects rest into ...
+
+func fetch(url, timeout = 30, retries = 3) -&gt; ( ... );
+fetch("u", retries = 1);               # named arguments
+fetch(retries = 1, url = "u");
+
+var twice = (x) -&gt; ( return x * 2; );  # anonymous, first-class
+var add5 = makeAdder(5);               # closures capture their scope</code></pre>
+<p>Defaults evaluate in the function’s defining scope. Functions are values: store them, pass them, call them through variables. Module-level functions capture the module’s scope, so they see its <code>var</code>s and <code>const</code>s.</p>
+<p><code>deprecated['newName'] func oldName() -&gt; (...)</code> marks a function or class method deprecated; calling it prints a warning naming the replacement. <code>private</code> and <code>global</code> modify visibility.</p>
+</section>
+
+<section id="classes" data-t="Classes">
+<h1>Classes</h1>
+<pre><code>class Dog extends Animal -&gt; (
+    var name = "";                     # private field
+    global var legs = 4;               # public field
+    global func speak() -&gt; ( print(this.name); );
+    func describe() -&gt; ( ... );        # private method
+
+    cmethod this::init(n: string) -&gt; ( this.name = n; );
+    override global func speak() -&gt; ( ... );
+);
+
+var d = Dog("rex");
+d.speak();</code></pre>
+<p><code>extends</code> inherits members. Redefining an inherited method requires <code>override</code>, and so does overriding a method that does not exist, otherwise it is a compile error. <code>super</code> refers to the parent class object. <code>implements</code> satisfies a <code>type new</code> interface of signatures.</p>
+<p><code>cmethod this::name()</code> binds hooks:</p>
+<div class="tw"><table><tr><th>Hook</th><th>Used by</th></tr>
+<tr><td><code>init</code></td><td>Constructor arguments</td></tr>
+<tr><td><code>stringify</code>, <code>numberify</code>, <code>integerify</code>, <code>floatify</code>, <code>booleanify</code></td><td><code>print</code>, interpolation, the <code>*ify</code> builtins, truthiness</td></tr>
+<tr><td><code>nequal</code></td><td>The <code>~=</code> operator</td></tr>
+<tr><td><code>changed</code>, <code>childChanged</code></td><td>Field-write observers</td></tr></table></div>
+<p>Members are private by default; <code>global</code> exposes them. <code>t::getMethods()</code> reflects an instance’s members as a dict: <code>{name = {type = "variable"|"function"}}</code>. Dicts can hold methods too: <code>obj.f() -&gt; ( return this&lt;"x"&gt;; );</code> binds <code>this</code> on call.</p>
+</section>
+
+<section id="modules" data-t="Modules and packages">
+<h1>Modules and packages</h1>
+<p class="lead">A module is a <code>.gaug</code> file. <code>export name;</code> publishes members; everything else stays private.</p>
+<pre><code>get "math_utils.gaug" as utils;              # utils.add(...)
+get [add, VERSION] from "math_utils.gaug";   # bind names directly
+get from "math_utils.gaug" [add];</code></pre>
+<p>Paths resolve relative to the importing file. Modules are cached, so state is shared, and circular <code>get</code>s yield <code>null</code>. <code>private class</code>, <code>private var</code> and <code>private func</code> cannot be exported, though private members inside an exported class are fine. Modules go through the same unused-code lint as your own files.</p>
+<p><code>get gauglib name</code> loads an approved library. <code>get gaugpathlib "name"</code> loads any package installed in <code>~/.gaug/packages</code>. Manage packages with <code>gaug package install|list|remove|upload</code>. Built-in gauglibs include <code>runtime</code> and <code>threads</code>; <code>buffer</code>, <code>env</code>, <code>file</code>, <code>game</code>, <code>gui</code>, <code>hash</code> and <code>http</code> install on demand.</p>
+<p><code>embed("file.txt")</code> inlines a text file as a string literal at parse time (4 MiB maximum, no NUL bytes).</p>
+</section>
+
+<section id="errors" data-t="Errors and resources">
+<h1>Errors and resources</h1>
+<pre><code>error("bad input", enum.errors.VALUE_ERROR, 1);   # kind and line optional
+assert(cond, "msg", enum.errors.TYPE_ERROR, 1);    # raises when cond is falsy</code></pre>
+<p>Kinds: <code>RUNTIME_ERROR</code> (default), <code>TYPE_ERROR</code>, <code>VALUE_ERROR</code>, <code>NAME_ERROR</code>, <code>INDEX_ERROR</code>, <code>KEY_ERROR</code>, <code>IO_ERROR</code>, <code>IMPORT_ERROR</code>, <code>NETWORK_ERROR</code>, all under <code>enum.errors</code>. Errors print the file, line, column, source line with a caret, <code>hint:</code> suggestions and the call stack. Inside functions, <code>func::lineNumber</code> reports the current line.</p>
+<h2>attempt</h2>
+<p><code>attempt ... except</code> works as a statement or as an expression that yields the try or handler value.</p>
+<pre><code>var port = attempt config.getPort() except (e) -&gt; ( 8080 );
+
+attempt () -&gt; ( risky(); )
+except enum.errors.IO_ERROR (msg) -&gt; ( ... )
+except (msg) -&gt; ( ... )               # catch-all
+success() -&gt; ( ... )                  # only when no error was caught
+finally () -&gt; ( cleanup(); );         # every exit path</code></pre>
+<p><code>return</code>, <code>break</code> and <code>continue</code> (including labeled) propagate correctly through handlers.</p>
+<h2>defer and with</h2>
+<p><code>defer call(args);</code> (functions only) runs calls LIFO at function exit, on <code>return</code>, <code>break</code> or error. Arguments evaluate at exit time.</p>
+<p><code>with expr as name -&gt; ( ... )</code> binds a resource for the block and closes it on every exit path: files, DLL handles, GUI objects and anything with <code>close()</code>.</p>
+<pre><code>with runtime.fs.open("data.txt", "write") as f -&gt; (
+    runtime.fs.writeAll(f, runtime.bytes.encode("hello"));
+);</code></pre>
+</section>
+
+<section id="async" data-t="Async and threads">
+<h1>Async and threads</h1>
+<pre><code>var t = async fetch();          # runs on a worker task; returns a task
+var result = await t;           # unwraps; errors propagate at the await
+yield;                          # cooperative yield inside async funcs
+yield until counter == 5;       # suspend until a condition holds</code></pre>
+<p><code>task.*</code> offers <code>spawn</code>, <code>spawn_list</code>, <code>await</code>, <code>done</code>, <code>is_finished</code>, <code>is_alive</code>, <code>wait_timeout</code>, <code>kill</code>, <code>detach</code>, <code>parent</code>, <code>map</code> (ordered results) and <code>all</code>. <code>threads.*</code> offers <code>new</code>, <code>list</code>, <code>sleep</code> (seconds), <code>current</code> and <code>parent</code>, with real OS threads for CPU-bound work.</p>
+<p>Lists and dicts passed into tasks and threads are deep-copied (copy-on-share). Class instances pass by reference, for genuinely shared state.</p>
+</section>
+
+<section id="runtime" data-t="Runtime and safe mode">
+<h1>Runtime and safe mode</h1>
+<p class="lead">Runtime services live under <code>runtime.*</code>. The language version is the global <code>VERSION</code>.</p>
+<div class="tw"><table><tr><th>Namespace</th><th>Contents</th></tr>
+<tr><td><code>runtime.fs.*</code></td><td><code>open</code>, <code>close</code>, <code>read</code>, <code>readAll</code>, <code>write</code>, <code>writeAll</code>, <code>seek</code>, <code>tell</code>, <code>flush</code>, <code>copy</code>, <code>exists</code>, <code>stat</code>, <code>list</code>, <code>mkdir</code>, <code>remove</code>, <code>rename</code></td></tr>
+<tr><td><code>runtime.bytes.*</code></td><td><code>new</code>, <code>get</code>, <code>set</code>, <code>slice</code>, <code>concat</code>, <code>len</code>, <code>copy</code>, <code>fill</code>, <code>resize</code>, <code>reverse</code>, <code>indexOf</code>, <code>compare</code>, <code>encode</code>, <code>decode</code>, <code>fromHex</code>, <code>toHex</code>, <code>toBase64</code>, <code>fromBase64</code>, typed <code>read*</code>/<code>write*</code> (I8–I32, U16–U32, F32, F64)</td></tr>
+<tr><td><code>runtime.env.*</code></td><td><code>get</code>, <code>set</code>, <code>unset</code>, <code>keys</code></td></tr>
+<tr><td><code>runtime.os.*</code></td><td><code>platform</code>, <code>arch</code>, <code>cwd</code>, <code>homedir</code>, <code>tmpdir</code>, <code>exepath</code>, <code>hostname</code>, <code>username</code>, <code>exit</code></td></tr>
+<tr><td><code>runtime.random.*</code></td><td><code>int</code>, <code>float</code>, <code>bytes</code>, <code>choice</code>, <code>shuffle</code>, <code>uuid</code></td></tr>
+<tr><td><code>runtime.time</code></td><td>Monotonic seconds, as a number</td></tr>
+<tr><td><code>runtime.hash.*</code></td><td><code>sha256</code>, <code>sha3_256</code>, <code>argon2id</code>, <code>argon2idVerify</code> (PHC strings)</td></tr>
+<tr><td><code>runtime.http.request</code></td><td>HTTP requests</td></tr>
+<tr><td><code>runtime.image.load</code></td><td>Image loading (stb_image)</td></tr>
+<tr><td><code>runtime.audio.*</code></td><td><code>beep</code>, <code>play</code>, <code>stop</code> (Windows WAV)</td></tr>
+<tr><td><code>runtime.dll.*</code></td><td><code>available</code>, <code>load</code>, <code>call</code>, <code>close</code>: native FFI</td></tr>
+<tr><td><code>runtime.cc.*</code></td><td><code>available</code>, <code>compile</code>, <code>compileFile</code>: compile C source to a native library at runtime via bundled TinyCC or a system compiler (blocked in safe mode)</td></tr>
+<tr><td><code>runtime.gui.*</code></td><td>Windows, canvas, widgets, events</td></tr>
+<tr><td><code>runtime.file</code></td><td><code>{path, name, pragma}</code> for the running script</td></tr>
+<tr><td><code>runtime.safeMode()</code></td><td><code>true</code> under <code>--safe</code></td></tr>
+<tr><td><code>runtime.getName(v)</code>, <code>runtime.getInstance(v)</code></td><td>Reflection: variable name, and kind (<code>"variable"</code>, <code>"constant"</code>, <code>"function"</code>, <code>"class"</code>, <code>"enum"</code>, ...)</td></tr>
+<tr><td><code>runtime.lineNumber</code></td><td>Current source line</td></tr></table></div>
+<p>Core builtins need no namespace: <code>print</code>, <code>ask</code>, <code>wait(ms)</code>, <code>len</code>, <code>type</code>, <code>supertype</code>, <code>error</code>, <code>assert</code>, <code>stringify</code>, <code>numberify</code>, <code>integerify</code>, <code>floatify</code>, <code>booleanify</code>. Library namespaces are <code>string.*</code>, <code>math.*</code>, <code>list.*</code>, <code>dict.*</code>, <code>enum.errors.*</code>, <code>gc.*</code>, <code>task.*</code>, <code>threads.*</code> and <code>hash.*</code> (gauglib).</p>
+<p>Gaug uses a tracing GC, so you never free manually. <code>gc.*</code> has <code>collect</code>, <code>count</code>, <code>enable</code>, <code>disable</code>, <code>setthreshold</code> and <code>getthreshold</code>. Handles are closed by <code>with</code> or <code>defer</code>, not the collector.</p>
+<h2>Pragmas and lint</h2>
+<p>Line-1 directives: <code>!typechecker</code> / <code>!typechecker: off|on</code>, and <code>!unused: off|warn|error</code> for dead function and variable warnings. Prefix intentionally unused names with <code>_</code>. Deprecated warnings go to stderr and runs continue.</p>
+<h2>Safe mode</h2>
+<p><code>gaug.exe --safe script.gaug</code>, or <code>GaugConfig.safe_mode</code> for embedders, blocks file, network, environment, OS, prompt, import and DLL builtins. The language, data processing, <code>async</code>/<code>await</code>, <code>task.*</code>, <code>threads.*</code> and <code>gc.*</code> stay available. It is a capability filter, not a security boundary: run hostile code in an OS-isolated process.</p>
+</section>
+
+</main>
+</div>
+<footer aria-hidden="true">Gaug</footer>
+<script>
+var S=[].slice.call(document.querySelectorAll("section")),N=document.getElementById("nav"),Q=document.getElementById("q");
+S.forEach(function(s){var a=document.createElement("a");a.href="#"+s.id;a.textContent=s.dataset.t;N.appendChild(a)});
+var L=[].slice.call(N.children);
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var KW="var|const|func|class|extends|override|global|private|cmethod|if|elseif|else|switch|case|default|while|for|in|return|break|continue|get|from|as|export|attempt|except|success|finally|defer|with|async|await|yield|until|pull|all|type|new|modify|implements|requirement|deprecated|this|super|true|false|null|and|or|not";
+var RX=new RegExp("(#.*)|(\"(?:[^\"\\\\]|\\\\.)*\"|'[^']*')|\\b("+KW+")\\b|(\\b0[xbo][\\da-fA-F]+\\b|\\b\\d[\\d.]*\\b)","g");
+document.querySelectorAll("pre code").forEach(function(c){
+ c.innerHTML=esc(c.textContent).replace(RX,function(m,a,b,k,n){return a?'<span class="c">'+a+"</span>":b?'<span class="s">'+b+"</span>":k?'<span class="k">'+k+"</span>":'<span class="n">'+n+"</span>"});
+ var b=document.createElement("button");b.type="button";b.textContent="Copy";
+ b.onclick=function(){var t=c.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Press Ctrl+C"});setTimeout(function(){b.textContent="Copy"},1500)};
+ c.parentNode.appendChild(b)});
+S.forEach(function(s,i){var d=document.createElement("div");d.className="pn";
+ d.innerHTML=(i?'<a href="#'+S[i-1].id+'">&larr; '+S[i-1].dataset.t+"</a>":"<span></span>")+(S[i+1]?'<a href="#'+S[i+1].id+'">'+S[i+1].dataset.t+" &rarr;</a>":"");s.appendChild(d)});
+function show(){var h=location.hash.slice(1),f=0;
+ S.forEach(function(s,i){var on=s.id===h;if(on)f=1;s.classList.toggle("on",on);});
+ if(!f)S[0].classList.add("on");
+ L.forEach(function(a,i){var on=a.getAttribute("href")==="#"+(f?h:S[0].id);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.title=(f?document.getElementById(h).dataset.t+" | ":"")+"Gaug Documentation";window.scrollTo(0,0)}
+addEventListener("hashchange",show);show();
+Q.addEventListener("input",function(){var v=Q.value.trim().toLowerCase();
+ S.forEach(function(s,i){L[i].hidden=!!v&&s.textContent.toLowerCase().indexOf(v)<0});
+ if(v){var m=S.filter(function(s,i){return!L[i].hidden})[0];if(m&&location.hash!=="#"+m.id&&!document.querySelector("section.on").textContent.toLowerCase().includes(v))location.hash=m.id}});
+document.getElementById("th").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+</script>
+</body>
+</html>
